@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Store</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="navbar-brand">
+    <span>📚</span> Book Store
+  </a>
+  <div style="display:flex; align-items:center; gap:12px;">
+    <span class="badge-count" id="bookCount"></span>
+    <a href="/add" class="btn btn-primary">+ Add Book</a>
+  </div>
+</nav>
+
+<div class="container">
+  <%- body %>
+</div>
+
+<script>
+  // update badge with card count
+  const cards = document.querySelectorAll('.card');
+  const badge = document.getElementById('bookCount');
+  if(badge) badge.textContent = cards.length + (cards.length === 1 ? ' Book' : ' Books');
+</script>
+
+</body>
+</html>

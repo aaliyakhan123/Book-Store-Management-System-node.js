@@ -1,0 +1,41 @@
+<div class="page-header">
+  <h2>Our Collection</h2>
+  <p>Browse and manage your book inventory</p>
+</div>
+
+<% if(books.length === 0) { %>
+  <div class="empty-state">
+    <span class="icon">📖</span>
+    <h3>No books yet</h3>
+    <p>Start building your collection by adding your first book.</p>
+    <a href="/add" class="btn btn-primary">+ Add Your First Book</a>
+  </div>
+<% } else { %>
+  <div class="grid">
+  <% books.forEach(book => { %>
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="/uploads/<%= book.image %>" alt="<%= book.title %>" onerror="this.src='https://via.placeholder.com/300x200/231f1b/8c8278?text=No+Cover'">
+        <% if(book.category) { %>
+          <span class="card-category"><%= book.category %></span>
+        <% } %>
+      </div>
+      <div class="card-body">
+        <h3><%= book.title %></h3>
+        <p class="card-author">by <%= book.author %></p>
+        <% if(book.description) { %>
+          <p class="card-desc"><%= book.description %></p>
+        <% } %>
+        <div class="card-meta">
+          <span class="price">₹<%= book.price %></span>
+          <span class="stock">Qty: <%= book.quantity %></span>
+        </div>
+        <div class="btns">
+          <a href="/edit/<%= book._id %>" class="btn btn-outline">✏️ Edit</a>
+          <a href="/delete/<%= book._id %>" class="btn btn-danger" onclick="return confirm('Delete this book?')">🗑️ Delete</a>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+  </div>
+<% } %>

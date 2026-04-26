@@ -1,0 +1,54 @@
+<div class="form-page">
+  <div class="form-card">
+    <h2> Add New Book</h2>
+    <p class="subtitle">Fill in the details to add a new book to the store</p>
+    <div class="divider"></div>
+
+    <form action="/add" method="POST" enctype="multipart/form-data">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Book Title *</label>
+          <input name="title" placeholder="e.g. The Great Gatsby" required>
+        </div>
+        <div class="form-group">
+          <label>Author</label>
+          <input name="author" placeholder="e.g. F. Scott Fitzgerald">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category</label>
+          <input name="category" placeholder="e.g. Fiction, Science...">
+        </div>
+        <div class="form-group">
+          <label>Price (₹)</label>
+          <input name="price" type="number" placeholder="e.g. 299">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Quantity</label>
+          <input name="quantity" type="number" placeholder="e.g. 10">
+        </div>
+        <div class="form-group">
+          <label>Cover Image</label>
+          <input type="file" name="image" accept="image/*">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea name="description" placeholder="Write a short description about the book..."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <a href="/" class="btn btn-outline" style="flex:1; justify-content:center;">← Cancel</a>
+        <button type="submit" class="btn btn-primary" style="flex:2; justify-content:center; padding:12px;">Add Book</button>
+      </div>
+
+    </form>
+  </div>
+</div>
